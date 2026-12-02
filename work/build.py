@@ -55,7 +55,37 @@ def ease_back(x, s=1.70158):
 def fade(t, t0, t1, fi=0.2, fo=0.25):
     if t < t0 or t > t1: return 0.0
     return min(prog(t, t0, fi), 1 - prog(t, t1 - fo, fo))
-def popin(t, t0, d=0.35): return ease_back(prog(t, t0, d)) if t >= t0 else 0.0
+def popin(t, t0, d=0.5):
+    """Soft pop: gentle overshoot (s=0.9) over 0.5 s instead of a hard bounce."""
+    return ease_back(prog(t, t0, d), 0.9) if t >= t0 else 0.0
+def smooth(x): return x * x * (3 - 2 * x)
+
+# ---------- camera (zoom in / zoom out / jump cut) ----------
+def cam_state(keys, t):
+    """keys: (t, zoom, fx, fy, dur). dur 0 = jump cut, >0 = smooth move."""
+    z, fx, fy = keys[0][1:4]
+    for kt, kz, kx, ky, d in keys:
+        if t < kt: break
+        p = 1.0 if d == 0 else smooth(prog(t, kt, d))
+        z, fx, fy = z + (kz - z) * p, fx + (kx - fx) * p, fy + (ky - fy) * p
+    return z, fx, fy
+
+def apply_cam(img, z, fx, fy):
+    if abs(z - 1) < 0.002: return img
+    cw, ch = W / z, H / z
+    x0 = min(max(fx * S - cw / 2, 0), W - cw)
+    y0 = min(max(fy * S - ch / 2, 0), H - ch)
+    return img.resize((W, H), Image.BICUBIC if FINAL else Image.BILINEAR,
+                      box=(x0, y0, x0 + cw, y0 + ch))
+
+# talking-head jump cuts: (start, zoom) at sentence boundaries, slow push inside
+RAW_CUTS = [(8.26, 1.16), (10.18, 1.0), (26.77, 1.12), (31.9, 1.0), (34.54, 1.15), (37.04, 1.3),
+            (38.04, 1.0), (42.9, 1.12), (46.73, 1.0), (49.94, 1.14), (53.0, 1.0), (56.06, 1.12),
+            (60.42, 1.0), (62.9, 1.2)]
+VCAM = []
+for i, (s0, z0) in enumerate(RAW_CUTS):
+    s1 = RAW_CUTS[i + 1][0] if i + 1 < len(RAW_CUTS) else DUR
+    VCAM += [(s0, z0, 360, 400, 0), (s0 + 0.01, z0 * 1.035, 360, 400, max(0.5, s1 - s0))]
 
 def P(x, y): return (x * S, y * S)
 def R(x0, y0, x1, y1): return [x0 * S, y0 * S, x1 * S, y1 * S]
@@ -305,7 +335,27 @@ def seesaw(fr, cx, cy, e_up, t_dn, wob, pulse_t=0.0):
     return (lx, ly - 2 * re), (rx, ry - 2 * rt)
 
 # ---------- scenes (replace stock B-roll) ----------
-SCENES = [(11.17, 16.07), (16.07, 21.33), (21.33, 26.77), (29.70, 31.90), (44.30, 46.73)]
+SCENES = [(0.0, 8.26), (11.17, 16.07), (16.07, 21.33), (21.33, 26.77), (29.70, 31.90), (44.30, 46.73)]
+
+SCAM = {
+    0.0: [(0, 1.2, 360, 640, 0), (0.02, 1.0, 360, 640, 1.8),           # zoom out reveal
+          (2.0, 1.0, 360, 600, 0), (2.02, 1.08, 360, 600, 2.4),        # jump cut + slow push
+          (4.44, 1.7, 360, 665, 0), (4.46, 1.8, 360, 665, 1.5),        # jump cut zoom to chest
+          (6.04, 1.0, 360, 600, 0.8), (6.9, 1.05, 360, 600, 1.3)],     # soft zoom out
+    11.17: [(11.17, 1.12, 360, 600, 0), (11.19, 1.0, 360, 600, 1.2),
+            (13.66, 1.15, 360, 560, 0), (13.68, 1.2, 360, 560, 2.4)],
+    16.07: [(16.07, 1.0, 360, 600, 0), (16.09, 1.05, 360, 600, 2.4),
+            (18.5, 1.45, 520, 700, 0), (18.52, 1.5, 520, 700, 1.2), (19.8, 1.0, 360, 600, 0.6)],
+    21.33: [(21.33, 1.1, 360, 560, 0), (21.35, 1.0, 360, 560, 1.0),
+            (24.2, 1.1, 360, 560, 0), (24.22, 1.14, 360, 560, 2.5)],
+    29.70: [(29.70, 1.18, 360, 600, 0), (29.72, 1.0, 360, 600, 1.6)],
+    44.30: [(44.30, 1.0, 360, 600, 0), (44.32, 1.1, 360, 620, 2.4)],
+}
+
+def scene_start(t):
+    for a, b in SCENES:
+        if a <= t < b: return a
+    return None
 
 def in_scene(t):
     return any(a <= t < b for a, b in SCENES)
@@ -319,7 +369,30 @@ def scene_frame(fr, t):
         return False
     scene_bg(fr, t, a)
     lt = t - a
-    if a == 11.17:  # S1: istilah perubatan -> GINEKOMASTIA
+    if a == 0.0:  # HOOK (title drawn by overlay A)
+        if t < 2.0:  # H1: kau + kawan
+            draw_stick(fr, 230, 800, 1.7, PURP, "normal", arm=ease_out(prog(t, 0.3, 0.6)), t=t)
+            draw_stick(fr, 490, 800, 1.7, GRN, "normal", t=t)
+            paste(fr, label_img("KAU"), 230, 845, popin(t, 0.2), 1)
+            paste(fr, label_img("KAWAN KORANG", bg=YEL), 490, 845, popin(t, 1.0), 1)
+            bubble(fr, 330, 360, "hai bro!", popin(t, 0.4), 30)
+        else:  # H2-H4: kawan lelaki, tengok dada, macam perempuan
+            g = 0.85
+            draw_bust(fr, 360, 575, 0.85, gyno=g, hl=prog(t, 4.6, 0.9))
+            ground(fr)
+            paste(fr, tag_img("LELAKI"), 360, 845, popin(t, 2.05), 1)
+            if 3.0 <= t < 4.44:  # magnifier sweeping the body
+                p = smooth(prog(t, 3.0, 1.3))
+                mx, my = 250 + 160 * p, 700 - 70 * p
+                d = ImageDraw.Draw(fr)
+                d.line([P(mx + 38, my + 38), P(mx + 80, my + 80)], fill=INK, width=int(12 * S))
+                d.ellipse(R(mx - 52, my - 52, mx + 52, my + 52), outline=INK, width=int(8 * S))
+            if t >= 4.44:
+                paste(fr, label_img("dada", fg=WHITE, bg=INK, size=20, outline=INK), 250, 620, popin(t, 4.5), 1)
+                paste(fr, label_img("puting", fg=INK, bg=YEL, size=20), 470, 720, popin(t, 5.3), 1)
+            if t >= 6.04:
+                bubble(fr, 500, 380, "?!", popin(t, 6.1), 46)
+    elif a == 11.17:  # S1: istilah perubatan -> GINEKOMASTIA
         paste(fr, tag_img("FITFIRST · ISTILAH PERUBATAN"), 360, 90, popin(t, a), 1)
         paste(fr, heading_img([[("gejala ni dipanggil", None)]], size=40), 360, 160, popin(t, a + 0.05), 1)
         paste(fr, heading_img([[("GINEKOMASTIA", YEL)]], size=62), 360, 232, popin(t, 12.45), 1)
@@ -345,7 +418,7 @@ def scene_frame(fr, t):
         paste(fr, heading_img([[("hormon", None), ("TAK SEIMBANG", YEL)]], size=46), 360, 165, popin(t, a + 0.05), 1)
         e_up = ease_out(prog(t, 21.7, 0.7))
         t_dn = ease_out(prog(t, 24.2, 0.7))
-        wob = math.sin(lt * 9) * 4 * (1 - prog(t, a, 1.2))
+        wob = math.sin(lt * 4) * 2.5 * (1 - prog(t, a, 1.8))
         pulse = math.exp(-6 * max(0, t - 26.08)) if t > 26.08 else 0
         (ex, ey), (tx, ty) = seesaw(fr, 360, 560, e_up, t_dn, wob, pulse)
         paste(fr, label_img("ESTROGEN ▲", fg=WHITE, bg=PINK, outline=PINK), 170, 720, popin(t, 21.6), 1)
@@ -356,7 +429,7 @@ def scene_frame(fr, t):
         draw_stick(fr, 360, 800, 1.6, PURP, "confused", arm=0.0, t=t)
         bubble(fr, 470, 400, "?", popin(t, 29.9), 54)
         bubble(fr, 250, 450, "?", popin(t, 30.3), 40)
-        paste(fr, pill_img(0.7), 360 + 150, 560 - 12 * math.sin(lt * 4), popin(t, 30.0), 1, rot=25)
+        paste(fr, pill_img(0.7), 360 + 150, 560 - 8 * math.sin(lt * 2.2), popin(t, 30.0), 1, rot=25)
     elif a == 44.30:  # S5: pembedahan (heading drawn by overlay G)
         hospital(fr, 250, 800, popin(t, 44.3))
         draw_stick(fr, 520, 800, 1.5, (150, 210, 220), "normal", arm=ease_out(prog(t, 44.6, 0.4)), t=t, mask=True)
@@ -404,25 +477,25 @@ def overlay(fr, t):
     ov = not scene  # headings over video get white outlined text
 
     # A. hook
-    if t < 3.05:
-        a = fade(t, 0.15, 3.05, 0.1, 0.2)
-        paste(fr, heading_img([[("lelaki ada puting", None)]], True, 46), 360, 150, popin(t, 0.15), a)
-        paste(fr, heading_img([[("MACAM PEREMPUAN?", YEL)]], True, 50), 360, 225, popin(t, 0.5), a)
+    if t < 4.44 or 6.04 <= t < 8.26:  # hidden during the chest zoom, re-pops after
+        t0 = 0.15 if t < 4.44 else 6.04
+        paste(fr, heading_img([[("lelaki ada puting", None)]], ov, 46), 360, 150, popin(t, t0), 1)
+        paste(fr, heading_img([[("MACAM PEREMPUAN?", YEL)]], ov, 50), 360, 225, popin(t, t0 + 0.3), 1)
 
     # E. ada ubat tak? (29.64-36.95) - heading shared with scene S4
     a = fade(t, 29.64, 36.95)
     if a > 0:
         paste(fr, heading_img([[("ada", None), ("UBAT", YEL), ("tak?", None)]], ov, 56), 360, 160, popin(t, 29.64), a)
         if not scene:
-            paste(fr, pill_img(0.8), 300, 280, popin(t, 31.9), a, rot=20 + math.sin(t * 3) * 10)
-            paste(fr, heading_img([[("?", PURP)]], True, 60), 450, 275 - abs(math.sin(t * 4)) * 18, popin(t, 32.0), a)
+            paste(fr, pill_img(0.8), 300, 280, popin(t, 31.9), a, rot=20 + math.sin(t * 1.8) * 6)
+            paste(fr, heading_img([[("?", PURP)]], True, 60), 450, 275 - abs(math.sin(t * 2.4)) * 10, popin(t, 32.0), a)
 
     # F. ubat tradisional? (37.0-42.9)
     a = fade(t, 37.0, 42.9)
     if a > 0:
         paste(fr, heading_img([[("ubat", None), ("TRADISIONAL?", RED)]], True, 50), 360, 155, popin(t, 37.0), a)
         paste(fr, pill_img(0.9), 360, 285, 1.0, a, rot=20)
-        if a > 0.5: draw_x(fr, 360, 285, 62, prog(t, 37.5, 0.35))
+        if a > 0.5: draw_x(fr, 360, 285, 62, smooth(prog(t, 37.5, 0.6)))
         a2 = fade(t, 40.1, 42.9)
         paste(fr, label_img("tak terbukti mengecutkan tisu", fg=WHITE, bg=INK, size=26, outline=INK), 360, 410, 1, a2)
         paste(fr, label_img("*kes awal / remaja: boleh hilang sendiri / ubat doktor", fg=INK, bg=WHITE, size=17,
@@ -458,13 +531,23 @@ def overlay(fr, t):
     # captions
     for c0, c1, txt in CAPS:
         if c0 <= t < c1:
-            sc = 0.9 + 0.1 * ease_back(prog(t, c0, 0.15))
+            sc = 0.95 + 0.05 * smooth(prog(t, c0, 0.2))
             paste(fr, caption_img(txt), 360, 1000 if not scene else 960, sc, 1)
             break
 
-def draw_frame(t):
-    fr = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    scene_frame(fr, t)
+def draw_frame(t, base=None):
+    """base: PIL RGB video frame (W x H) or None (stills)."""
+    a = scene_start(t)
+    if a is not None:
+        layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        scene_frame(layer, t)
+        fr = apply_cam(layer, *cam_state(SCAM[a], t))
+    else:
+        if base is None:
+            fr = Image.new("RGBA", (W, H), (90, 90, 90, 255))
+        else:
+            z = cam_state(VCAM, t) if t >= VCAM[0][0] else (1.0, 360, 400)
+            fr = apply_cam(base, *z).convert("RGBA")
     overlay(fr, t)
     if not FINAL:
         d = ImageDraw.Draw(fr)
@@ -508,7 +591,9 @@ def s_scribble(d=0.6):
     return 0.05 * y * np.sin(np.pi * np.arange(n) / n)
 
 SFX = [
-    (0.15, s_pop()), (0.5, s_pop()),
+    (0.0, s_whoosh()), (0.15, s_pop()), (0.5, s_pop()), (0.4, s_pop()),
+    (1.95, s_whoosh(0.3)), (2.05, s_pop()), (3.0, s_whoosh(0.5)), (4.44, s_whoosh(0.3)), (4.6, s_scribble(0.8)),
+    (5.3, s_pop()), (6.04, s_whoosh(0.4)), (6.1, s_ding(1046, 0.6)), (8.16, s_whoosh(0.3)),
     (11.07, s_whoosh()), (12.45, s_ding()), (12.5, s_scribble()), (13.66, s_pop()),
     (15.97, s_whoosh()), (16.3, s_pop()), (16.6, s_pop()), (17.6, s_pop()), (18.5, s_scribble(0.5)),
     (21.23, s_whoosh()), (21.7, s_slide(True)), (24.2, s_slide(False)), (26.08, s_pop()),
@@ -535,26 +620,27 @@ def main():
     build_sfx("sfx.wav")
     vq = (["-c:v", "libx264", "-preset", "slow", "-crf", "18"] if FINAL
           else ["-c:v", "libx264", "-preset", "ultrafast", "-crf", "30"])
-    cmd = ["ffmpeg", "-v", "error", "-y", "-i", SRC,
+    dec = subprocess.Popen(["ffmpeg", "-v", "error", "-i", SRC, "-vf", f"fps={FPS},scale={W}:{H}",
+                            "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+    cmd = ["ffmpeg", "-v", "error", "-y",
            "-f", "rawvideo", "-pix_fmt", "rgba", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-           "-i", "sfx.wav", "-filter_complex",
-           f"[0:v]fps={FPS},scale={W}:{H}[b];[b][1:v]overlay=0:0:shortest=1[v];"
-           f"[2:a]volume=0.8[sa];[0:a][sa]amix=inputs=2:duration=first:normalize=0[a]",
-           "-map", "[v]", "-map", "[a]", *vq, "-pix_fmt", "yuv420p",
+           "-i", SRC, "-i", "sfx.wav", "-filter_complex",
+           f"[2:a]volume=0.8[sa];[1:a][sa]amix=inputs=2:duration=first:normalize=0[a]",
+           "-map", "0:v", "-map", "[a]", *vq, "-pix_fmt", "yuv420p",
            "-c:a", "aac", "-b:a", "160k", "-t", f"{DUR}", "-movflags", "+faststart", OUT]
     p = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     nfr = int(DUR * FPS) + 1
     for i in range(nfr):
-        p.stdin.write(draw_frame(i / FPS).tobytes())
+        raw = dec.stdout.read(W * H * 3)
+        base = Image.frombytes("RGB", (W, H), raw) if len(raw) == W * H * 3 else None
+        p.stdin.write(draw_frame(i / FPS, base).tobytes())
         if i % 600 == 0: print(f"frame {i}/{nfr}", flush=True)
-    p.stdin.close(); p.wait()
+    p.stdin.close(); p.wait(); dec.kill()
     print("done", OUT, p.returncode)
 
 if __name__ == "__main__":
     if "--still" in sys.argv:
         for t in sys.argv[sys.argv.index("--still") + 1:]:
-            fr = draw_frame(float(t))
-            bg = Image.new("RGBA", fr.size, (90, 90, 90, 255)); bg.alpha_composite(fr)
-            bg.save(f"still_{t}.png")
+            draw_frame(float(t)).save(f"still_{t}.png")
     else:
         main()
