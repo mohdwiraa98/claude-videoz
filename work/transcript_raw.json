@@ -1,0 +1,1047 @@
+[
+ {
+  "start": 0.0,
+  "end": 2.0,
+  "text": "korang ada tak pernah jemput kawan korang?",
+  "words": [
+   [
+    0.0,
+    0.42,
+    " korang"
+   ],
+   [
+    0.42,
+    0.62,
+    " ada"
+   ],
+   [
+    0.62,
+    0.84,
+    " tak"
+   ],
+   [
+    0.84,
+    1.0,
+    " pernah"
+   ],
+   [
+    1.0,
+    1.32,
+    " jemput"
+   ],
+   [
+    1.32,
+    1.62,
+    " kawan"
+   ],
+   [
+    1.62,
+    2.0,
+    " korang?"
+   ]
+  ]
+ },
+ {
+  "start": 2.0,
+  "end": 4.44,
+  "text": "lelaki lah, especially badan dia kalau kau tengok",
+  "words": [
+   [
+    2.0,
+    2.44,
+    " lelaki"
+   ],
+   [
+    2.44,
+    2.66,
+    " lah,"
+   ],
+   [
+    2.74,
+    3.06,
+    " especially"
+   ],
+   [
+    3.06,
+    3.52,
+    " badan"
+   ],
+   [
+    3.52,
+    3.62,
+    " dia"
+   ],
+   [
+    3.62,
+    3.78,
+    " kalau"
+   ],
+   [
+    3.78,
+    3.92,
+    " kau"
+   ],
+   [
+    3.92,
+    4.44,
+    " tengok"
+   ]
+  ]
+ },
+ {
+  "start": 4.44,
+  "end": 6.04,
+  "text": "dada dia ataupun puting dia",
+  "words": [
+   [
+    4.44,
+    4.84,
+    " dada"
+   ],
+   [
+    4.84,
+    5.02,
+    " dia"
+   ],
+   [
+    5.02,
+    5.32,
+    " ataupun"
+   ],
+   [
+    5.32,
+    5.64,
+    " puting"
+   ],
+   [
+    5.64,
+    6.04,
+    " dia"
+   ]
+  ]
+ },
+ {
+  "start": 6.04,
+  "end": 8.26,
+  "text": "jujur, macam puting perempuan lah",
+  "words": [
+   [
+    6.04,
+    6.38,
+    " jujur,"
+   ],
+   [
+    6.78,
+    6.98,
+    " macam"
+   ],
+   [
+    6.98,
+    7.3,
+    " puting"
+   ],
+   [
+    7.3,
+    7.68,
+    " perempuan"
+   ],
+   [
+    7.68,
+    8.26,
+    " lah"
+   ]
+  ]
+ },
+ {
+  "start": 8.26,
+  "end": 10.0,
+  "text": "pernah tak jumpa orang-orang macam tu?",
+  "words": [
+   [
+    8.26,
+    8.52,
+    " pernah"
+   ],
+   [
+    8.52,
+    8.7,
+    " tak"
+   ],
+   [
+    8.7,
+    9.14,
+    " jumpa"
+   ],
+   [
+    9.14,
+    9.38,
+    " orang"
+   ],
+   [
+    9.38,
+    9.48,
+    "-orang"
+   ],
+   [
+    9.48,
+    9.72,
+    " macam"
+   ],
+   [
+    9.72,
+    10.0,
+    " tu?"
+   ]
+  ]
+ },
+ {
+  "start": 10.18,
+  "end": 11.58,
+  "text": "jadi istilah dalam perubatan",
+  "words": [
+   [
+    10.18,
+    10.3,
+    " jadi"
+   ],
+   [
+    10.3,
+    10.76,
+    " istilah"
+   ],
+   [
+    10.76,
+    11.06,
+    " dalam"
+   ],
+   [
+    11.06,
+    11.58,
+    " perubatan"
+   ]
+  ]
+ },
+ {
+  "start": 11.58,
+  "end": 13.66,
+  "text": "gejali ni dipanggil gynocarmastia",
+  "words": [
+   [
+    11.58,
+    11.98,
+    " gejali"
+   ],
+   [
+    11.98,
+    12.12,
+    " ni"
+   ],
+   [
+    12.12,
+    12.5,
+    " dipanggil"
+   ],
+   [
+    12.5,
+    13.66,
+    " gynocarmastia"
+   ]
+  ]
+ },
+ {
+  "start": 13.66,
+  "end": 15.16,
+  "text": "apa tu gynocarmastia?",
+  "words": [
+   [
+    13.66,
+    14.04,
+    " apa"
+   ],
+   [
+    14.04,
+    14.22,
+    " tu"
+   ],
+   [
+    14.22,
+    15.16,
+    " gynocarmastia?"
+   ]
+  ]
+ },
+ {
+  "start": 15.38,
+  "end": 16.46,
+  "text": "gynocarmastia ialah di mana",
+  "words": [
+   [
+    15.38,
+    15.9,
+    " gynocarmastia"
+   ],
+   [
+    15.9,
+    16.04,
+    " ialah"
+   ],
+   [
+    16.04,
+    16.2,
+    " di"
+   ],
+   [
+    16.2,
+    16.46,
+    " mana"
+   ]
+  ]
+ },
+ {
+  "start": 16.46,
+  "end": 18.78,
+  "text": "tissue payudara lagi membesar secara tak normal",
+  "words": [
+   [
+    16.46,
+    16.96,
+    " tissue"
+   ],
+   [
+    16.96,
+    17.36,
+    " payudara"
+   ],
+   [
+    17.36,
+    17.64,
+    " lagi"
+   ],
+   [
+    17.64,
+    18.08,
+    " membesar"
+   ],
+   [
+    18.08,
+    18.36,
+    " secara"
+   ],
+   [
+    18.36,
+    18.52,
+    " tak"
+   ],
+   [
+    18.52,
+    18.78,
+    " normal"
+   ]
+  ]
+ },
+ {
+  "start": 18.78,
+  "end": 21.36,
+  "text": "ke tidak seimbangan hormoni berlaku disebabkan",
+  "words": [
+   [
+    18.78,
+    19.04,
+    " ke"
+   ],
+   [
+    19.04,
+    19.3,
+    " tidak"
+   ],
+   [
+    19.3,
+    19.78,
+    " seimbangan"
+   ],
+   [
+    19.78,
+    20.18,
+    " hormoni"
+   ],
+   [
+    20.18,
+    20.56,
+    " berlaku"
+   ],
+   [
+    20.56,
+    21.36,
+    " disebabkan"
+   ]
+  ]
+ },
+ {
+  "start": 21.36,
+  "end": 23.9,
+  "text": "peningkatan tahap estrogen ataupun hormon wanita",
+  "words": [
+   [
+    21.36,
+    21.88,
+    " peningkatan"
+   ],
+   [
+    21.88,
+    22.08,
+    " tahap"
+   ],
+   [
+    22.08,
+    22.54,
+    " estrogen"
+   ],
+   [
+    22.54,
+    23.0,
+    " ataupun"
+   ],
+   [
+    23.0,
+    23.34,
+    " hormon"
+   ],
+   [
+    23.34,
+    23.9,
+    " wanita"
+   ]
+  ]
+ },
+ {
+  "start": 23.9,
+  "end": 26.08,
+  "text": "dan penurunan tahap testosteron",
+  "words": [
+   [
+    23.9,
+    24.24,
+    " dan"
+   ],
+   [
+    24.24,
+    24.86,
+    " penurunan"
+   ],
+   [
+    24.86,
+    25.28,
+    " tahap"
+   ],
+   [
+    25.28,
+    26.08,
+    " testosteron"
+   ]
+  ]
+ },
+ {
+  "start": 26.08,
+  "end": 26.96,
+  "text": "iaitu hormon lelaki",
+  "words": [
+   [
+    26.08,
+    26.4,
+    " iaitu"
+   ],
+   [
+    26.4,
+    26.68,
+    " hormon"
+   ],
+   [
+    26.68,
+    26.96,
+    " lelaki"
+   ]
+  ]
+ },
+ {
+  "start": 26.96,
+  "end": 29.64,
+  "text": "andai kata korang terkena gynocarmastia",
+  "words": [
+   [
+    26.96,
+    27.3,
+    " andai"
+   ],
+   [
+    27.3,
+    27.6,
+    " kata"
+   ],
+   [
+    27.6,
+    27.88,
+    " korang"
+   ],
+   [
+    27.88,
+    28.36,
+    " terkena"
+   ],
+   [
+    28.36,
+    29.64,
+    " gynocarmastia"
+   ]
+  ]
+ },
+ {
+  "start": 29.64,
+  "end": 32.8,
+  "text": "adakah ubat yang boleh bantu untuk kurangkan atau menyusupkan",
+  "words": [
+   [
+    29.64,
+    30.02,
+    " adakah"
+   ],
+   [
+    30.02,
+    30.32,
+    " ubat"
+   ],
+   [
+    30.32,
+    30.48,
+    " yang"
+   ],
+   [
+    30.48,
+    30.64,
+    " boleh"
+   ],
+   [
+    30.64,
+    31.08,
+    " bantu"
+   ],
+   [
+    31.08,
+    31.5,
+    " untuk"
+   ],
+   [
+    31.5,
+    31.9,
+    " kurangkan"
+   ],
+   [
+    31.9,
+    32.02,
+    " atau"
+   ],
+   [
+    32.02,
+    32.8,
+    " menyusupkan"
+   ]
+  ]
+ },
+ {
+  "start": 32.8,
+  "end": 34.54,
+  "text": "puting yang dah besar tu ataupun",
+  "words": [
+   [
+    32.8,
+    33.16,
+    " puting"
+   ],
+   [
+    33.16,
+    33.32,
+    " yang"
+   ],
+   [
+    33.32,
+    33.84,
+    " dah"
+   ],
+   [
+    33.84,
+    34.12,
+    " besar"
+   ],
+   [
+    34.12,
+    34.32,
+    " tu"
+   ],
+   [
+    34.32,
+    34.54,
+    " ataupun"
+   ]
+  ]
+ },
+ {
+  "start": 34.54,
+  "end": 36.94,
+  "text": "tissue yang dah besar daripada badan korang tu?",
+  "words": [
+   [
+    34.54,
+    34.82,
+    " tissue"
+   ],
+   [
+    34.82,
+    34.98,
+    " yang"
+   ],
+   [
+    34.98,
+    35.06,
+    " dah"
+   ],
+   [
+    35.06,
+    35.26,
+    " besar"
+   ],
+   [
+    35.26,
+    35.56,
+    " daripada"
+   ],
+   [
+    35.56,
+    35.78,
+    " badan"
+   ],
+   [
+    35.78,
+    36.02,
+    " korang"
+   ],
+   [
+    36.02,
+    36.94,
+    " tu?"
+   ]
+  ]
+ },
+ {
+  "start": 37.04,
+  "end": 38.04,
+  "text": "jawapan dia, tak ada",
+  "words": [
+   [
+    37.04,
+    37.38,
+    " jawapan"
+   ],
+   [
+    37.38,
+    37.56,
+    " dia,"
+   ],
+   [
+    37.56,
+    37.72,
+    " tak"
+   ],
+   [
+    37.72,
+    38.04,
+    " ada"
+   ]
+  ]
+ },
+ {
+  "start": 38.04,
+  "end": 40.12,
+  "text": "untuk merawat gynocarmastia ni",
+  "words": [
+   [
+    38.04,
+    38.38,
+    " untuk"
+   ],
+   [
+    38.38,
+    38.8,
+    " merawat"
+   ],
+   [
+    38.8,
+    39.94,
+    " gynocarmastia"
+   ],
+   [
+    39.94,
+    40.12,
+    " ni"
+   ]
+  ]
+ },
+ {
+  "start": 40.12,
+  "end": 42.9,
+  "text": "bukanlah dengan ubat ataupun ubat tradisional",
+  "words": [
+   [
+    40.12,
+    40.6,
+    " bukanlah"
+   ],
+   [
+    40.6,
+    40.8,
+    " dengan"
+   ],
+   [
+    40.8,
+    41.22,
+    " ubat"
+   ],
+   [
+    41.22,
+    41.76,
+    " ataupun"
+   ],
+   [
+    41.76,
+    42.04,
+    " ubat"
+   ],
+   [
+    42.04,
+    42.9,
+    " tradisional"
+   ]
+  ]
+ },
+ {
+  "start": 42.9,
+  "end": 46.16,
+  "text": "tapi hanyalah dengan pemberdahan ataupun operasi di hospital",
+  "words": [
+   [
+    42.9,
+    43.3,
+    " tapi"
+   ],
+   [
+    43.3,
+    43.7,
+    " hanyalah"
+   ],
+   [
+    43.7,
+    44.18,
+    " dengan"
+   ],
+   [
+    44.18,
+    44.72,
+    " pemberdahan"
+   ],
+   [
+    44.72,
+    45.2,
+    " ataupun"
+   ],
+   [
+    45.2,
+    45.68,
+    " operasi"
+   ],
+   [
+    45.68,
+    45.82,
+    " di"
+   ],
+   [
+    45.82,
+    46.16,
+    " hospital"
+   ]
+  ]
+ },
+ {
+  "start": 46.16,
+  "end": 49.94,
+  "text": "dengan kos paling rendah sebanyak RM10,000",
+  "words": [
+   [
+    46.16,
+    47.02,
+    " dengan"
+   ],
+   [
+    47.02,
+    47.38,
+    " kos"
+   ],
+   [
+    47.38,
+    47.68,
+    " paling"
+   ],
+   [
+    47.68,
+    48.46,
+    " rendah"
+   ],
+   [
+    48.46,
+    48.98,
+    " sebanyak"
+   ],
+   [
+    48.98,
+    49.64,
+    " RM10"
+   ],
+   [
+    49.64,
+    49.94,
+    ",000"
+   ]
+  ]
+ },
+ {
+  "start": 49.94,
+  "end": 51.7,
+  "text": "jadi saya harap korang faham lah",
+  "words": [
+   [
+    49.94,
+    50.48,
+    " jadi"
+   ],
+   [
+    50.48,
+    50.74,
+    " saya"
+   ],
+   [
+    50.74,
+    50.94,
+    " harap"
+   ],
+   [
+    50.94,
+    51.2,
+    " korang"
+   ],
+   [
+    51.2,
+    51.46,
+    " faham"
+   ],
+   [
+    51.46,
+    51.7,
+    " lah"
+   ]
+  ]
+ },
+ {
+  "start": 51.7,
+  "end": 53.0,
+  "text": "apa tu gynocarmastia lah",
+  "words": [
+   [
+    51.7,
+    51.86,
+    " apa"
+   ],
+   [
+    51.86,
+    52.0,
+    " tu"
+   ],
+   [
+    52.0,
+    52.66,
+    " gynocarmastia"
+   ],
+   [
+    52.66,
+    53.0,
+    " lah"
+   ]
+  ]
+ },
+ {
+  "start": 53.0,
+  "end": 56.06,
+  "text": "contoh besaran puting ribadan lelaki",
+  "words": [
+   [
+    53.0,
+    53.28,
+    " contoh"
+   ],
+   [
+    53.28,
+    53.78,
+    " besaran"
+   ],
+   [
+    53.78,
+    54.3,
+    " puting"
+   ],
+   [
+    54.3,
+    55.46,
+    " ribadan"
+   ],
+   [
+    55.46,
+    56.06,
+    " lelaki"
+   ]
+  ]
+ },
+ {
+  "start": 56.06,
+  "end": 58.3,
+  "text": "sebabkan hormon estrogen wanita",
+  "words": [
+   [
+    56.06,
+    56.82,
+    " sebabkan"
+   ],
+   [
+    56.82,
+    57.3,
+    " hormon"
+   ],
+   [
+    57.3,
+    57.82,
+    " estrogen"
+   ],
+   [
+    57.82,
+    58.3,
+    " wanita"
+   ]
+  ]
+ },
+ {
+  "start": 58.3,
+  "end": 60.42,
+  "text": "lebih tinggi daripada hormon testosteron dan lelaki",
+  "words": [
+   [
+    58.3,
+    58.52,
+    " lebih"
+   ],
+   [
+    58.52,
+    58.88,
+    " tinggi"
+   ],
+   [
+    58.88,
+    59.1,
+    " daripada"
+   ],
+   [
+    59.1,
+    59.42,
+    " hormon"
+   ],
+   [
+    59.42,
+    59.88,
+    " testosteron"
+   ],
+   [
+    59.88,
+    60.0,
+    " dan"
+   ],
+   [
+    60.0,
+    60.42,
+    " lelaki"
+   ]
+  ]
+ },
+ {
+  "start": 60.42,
+  "end": 62.84,
+  "text": "semoga korang dapat dan memberi mampuan kepada korang ok?",
+  "words": [
+   [
+    60.42,
+    60.76,
+    " semoga"
+   ],
+   [
+    60.76,
+    60.98,
+    " korang"
+   ],
+   [
+    60.98,
+    61.24,
+    " dapat"
+   ],
+   [
+    61.24,
+    61.42,
+    " dan"
+   ],
+   [
+    61.42,
+    61.72,
+    " memberi"
+   ],
+   [
+    61.72,
+    61.96,
+    " mampuan"
+   ],
+   [
+    61.96,
+    62.1,
+    " kepada"
+   ],
+   [
+    62.1,
+    62.38,
+    " korang"
+   ],
+   [
+    62.38,
+    62.84,
+    " ok?"
+   ]
+  ]
+ },
+ {
+  "start": 62.9,
+  "end": 63.6,
+  "text": "sampai jumpa",
+  "words": [
+   [
+    62.9,
+    63.44,
+    " sampai"
+   ],
+   [
+    63.44,
+    63.6,
+    " jumpa"
+   ]
+  ]
+ }
+]
