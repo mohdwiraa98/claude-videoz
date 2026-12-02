@@ -1,0 +1,5 @@
+# Large media (source video, extracted audio, renders) stay out of git
+work/src/
+*.mp4
+*.wav
+*.mov
