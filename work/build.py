@@ -234,27 +234,32 @@ def draw_frame(t):
     a = fade(t, 37.0, 42.9)
     if a > 0:
         sc = ease_back(prog(t, 37.0, 0.35))
-        paste(fr, text_card("JAWAPAN: TAK ADA", 50, WHITE, RED), 360, 150, sc, a)
+        paste(fr, text_card("UBAT TRADISIONAL?", 46, WHITE, RED), 360, 150, sc, a)
         paste(fr, pill_layer(), 360, 280, 1.0, a, rot=20)
         if a > 0.5:
             draw_x(fr, 360, 280, 70, prog(t, 37.5, 0.35))
         a2 = fade(t, 40.1, 42.9)
-        paste(fr, text_card("BUKAN ubat / ubat tradisional", 32, WHITE, (20, 20, 35, 220)),
-              360, 390, 1.0, a2)
+        paste(fr, text_card("Tak terbukti mengecutkan tisu", 32, WHITE, (20, 20, 35, 220)),
+              360, 410, 1.0, a2)
+        paste(fr, text_card("*Kes awal/remaja: boleh hilang sendiri / ubat doktor", 22, WHITE,
+                            (20, 20, 35, 200), pad=(12, 6), fpath=FS), 360, 465, 1.0, a2)
 
     # G. Pembedahan + kos 42.9-49.95
     a = fade(t, 42.9, 49.95)
     if a > 0:
         sc = ease_back(prog(t, 42.9, 0.35))
-        paste(fr, text_card("RAWATAN: PEMBEDAHAN", 46, WHITE, GRN), 360, 150, sc, a)
+        paste(fr, text_card("KES LAMA:", 34, DARK, WHITE, pad=(16, 8)), 360, 115, sc, a)
+        paste(fr, text_card("BIASANYA PERLU PEMBEDAHAN", 40, WHITE, GRN), 360, 180, sc, a)
         if a > 0.5:
-            draw_check(d, 360, 270, 55, prog(t, 44.2, 0.4))
+            draw_check(d, 360, 285, 50, prog(t, 44.2, 0.4))
         if t >= 46.16:
             v = int(10000 * ease_out(prog(t, 46.6, 2.6)) // 100 * 100)
             ca = fade(t, 46.16, 49.95, 0.15)
-            paste(fr, text_card("Kos dari", 30, WHITE, (20, 20, 35, 220), pad=(14, 6)), 360, 360, 1, ca)
+            paste(fr, text_card("Anggaran dari", 30, WHITE, (20, 20, 35, 220), pad=(14, 6)), 360, 360, 1, ca)
             bump = 1 + 0.15 * math.exp(-8 * max(0, t - 49.0)) * (t > 49.0)
             paste(fr, text_card(f"RM{v:,}", 72, YEL, stroke=6, pad=(10, 4)), 360, 430, bump, ca)
+            paste(fr, text_card("*bergantung pada hospital", 22, WHITE, (20, 20, 35, 200),
+                                pad=(12, 6), fpath=FS), 360, 495, 1, fade(t, 47.0, 49.95))
 
     # H. Recap formula 53.0-60.4
     a = fade(t, 53.0, 60.4)
