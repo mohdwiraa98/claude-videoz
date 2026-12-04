@@ -3,3 +3,4 @@ work/src/
 *.mp4
 *.wav
 *.mov
+__pycache__/
