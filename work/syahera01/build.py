@@ -42,23 +42,23 @@ SHOTS = [
          title=[("TEMPAT BEST", YEL), ("BELI PERFUME", YEL), ("DEKAT WANGSA MAJU", RED)],
          sub="KORANG TAHU TAK?",
          vo="Orang Wangsa Maju, korang tahu tak kedai perfume ni?"),
-    dict(t0=2.6, t1=6.0, bg="ph", clip="s2_rak.mp4",
+    dict(t0=2.6, t1=6.0, bg="ph", clip=("raw/8281.mp4", 4.6),
          title=[("250+ BAU", YEL)],
          vo="Dalam ni ada lebih 250 bau, boleh cium dulu sebelum beli.",
          note="RAKAM: pan perlahan rak perfume penuh, kiri ke kanan (3-4 s)"),
-    dict(t0=6.0, t1=11.0, bg="ph", clip="s3_tester.mp4",
-         title=[("BOLEH TESTER DULU", YEL)],
-         vo="Bau dia macam perfume mahal, tapi harga...",
+    dict(t0=6.0, t1=10.7, bg="ph", clip=("raw/8506.mp4", 0.0),
+         title=[("SENTIASA RAMAI ORANG", YEL)],
+         vo="Tengok la ramai orang. Bau dia macam perfume mahal, tapi harga...",
          note="RAKAM: tangan spray kertas cium + orang cium, reaksi 'wah' (close-up)"),
-    dict(t0=11.0, t1=15.0, bg="ph", clip="s4_harga.mp4",
+    dict(t0=10.7, t1=14.7, bg="ph", clip=("raw/8670.mp4", 0.2),
          title=[("SEBOTOL", YEL), ("RM__ JE!", RED)], price=True,
          vo="...RM__ je sebotol!",
          note="RAKAM: tangan pegang botol + tag harga jelas (isi harga sebenar)"),
-    dict(t0=15.0, t1=18.0, bg="pan", clip=None,
+    dict(t0=14.7, t1=17.7, bg="pan", clip=None,
          title=[("DESA MELAWATI", YEL), ("DEKAT JE DGN WANGSA MAJU", WHITE)],
          vo="Dekat Desa Melawati je, tak jauh pun.",
          pin=True),
-    dict(t0=18.0, t1=20.5, bg="ph", clip="s6_botol.mp4",
+    dict(t0=17.7, t1=20.4, bg="ph", clip=("raw/8670.mp4", 9.8),
          title=[("MANIS ATAU FRESH?", YEL), ("KOMEN + SHARE KAT KAWAN", WHITE)], arrow=True,
          vo="Share kat member yang suka perfume. Korang suka manis ke fresh?",
          note="RAKAM: staf pegang 2 botol depan kamera, senyum, angguk"),
@@ -95,13 +95,20 @@ def bg_pan(t, t0, t1):
     return shop.resize((W, H), Image.BICUBIC, box=(x0, 20, x0 + cw, 20 + ch))
 
 _clips = {}
-def clip_frame(name, lt):
-    path = os.path.join(HERE, "src", name)
-    if not os.path.exists(path): return None
-    out = os.path.join(HERE, "src", f"_f_{name}_{int(lt*FPS)}.png")
-    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{lt:.3f}", "-i", path, "-frames:v", "1", out])
-    if not os.path.exists(out): return None
-    im = cover(Image.open(out).convert("RGB"), W, H); os.remove(out); return im
+def clip_frame(clip, lt, dur):
+    path, start = clip
+    full = os.path.join(HERE, "src", path)
+    if not os.path.exists(full): return None
+    key = (path, start)
+    if key not in _clips:
+        import tempfile
+        tmp = tempfile.mkdtemp(); n = int(round(dur * FPS)) + 2
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{start:.3f}", "-i", full, "-frames:v", str(n),
+                        "-vf", f"fps={FPS},scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H}",
+                        os.path.join(tmp, "%04d.png")])
+        _clips[key] = sorted(os.path.join(tmp, f) for f in os.listdir(tmp))
+    fr = _clips[key]
+    return Image.open(fr[min(int(lt * FPS), len(fr) - 1)]).convert("RGB") if fr else None
 
 def bg_placeholder(sh, t):
     img = BLUR.copy(); d = ImageDraw.Draw(img)
@@ -121,7 +128,7 @@ def bg_placeholder(sh, t):
     lines.append(cur)
     for k, l in enumerate(lines):
         d.text((W / 2, bx[1] + 120 * S + k * 36 * S), l, font=font(22), fill=WHITE, anchor="mm")
-    d.text((W / 2, bx[3] - 34 * S), f"fail: src/{sh['clip']}", font=font(16), fill=(200, 200, 200), anchor="mm")
+    d.text((W / 2, bx[3] - 34 * S), f"fail: src/{sh['clip'][0]}", font=font(16), fill=(200, 200, 200), anchor="mm")
     return img
 
 # ---------------- overlays ----------------
@@ -174,7 +181,7 @@ def frame(t):
     if sh["bg"] == "hook": img = bg_hook(t)
     elif sh["bg"] == "pan": img = bg_pan(t, sh["t0"], sh["t1"])
     else:
-        img = clip_frame(sh["clip"], lt) if sh.get("clip") else None
+        img = clip_frame(sh["clip"], lt, sh["t1"] - sh["t0"]) if sh.get("clip") else None
         img = img or bg_placeholder(sh, t)
     img = img.convert("RGBA")
     # punch-in pada saat pertama setiap shot (kecuali hook)
@@ -229,14 +236,25 @@ def sfx_track():
 
 def main():
     wav = sfx_track()
+    vid = OUT + ".video.mp4"
     p = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24",
-                          "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav,
+                          "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                           "-c:v", "libx264", "-preset", "medium", "-crf", "18" if FINAL else "23",
-                          "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-shortest", OUT],
-                         stdin=subprocess.PIPE)
+                          "-pix_fmt", "yuv420p", vid], stdin=subprocess.PIPE)
     for k in range(int(DUR * FPS)):
         p.stdin.write(frame(k / FPS).tobytes())
-    p.stdin.close(); p.wait(); print("wrote", OUT)
+    p.stdin.close(); p.wait()
+    # audio: SFX + bunyi asal klip (perlahan, 25%) pada kedudukan masing-masing
+    ins, fl, lab = ["-i", vid, "-i", wav], [], ["[1:a]"]
+    for i, sh in enumerate(s_ for s_ in SHOTS if s_.get("clip") and os.path.exists(os.path.join(HERE, "src", s_["clip"][0]))):
+        ins += ["-ss", f"{sh['clip'][1]:.3f}", "-t", f"{sh['t1'] - sh['t0']:.3f}", "-i", os.path.join(HERE, "src", sh["clip"][0])]
+        d = int(sh["t0"] * 1000); k = i + 2
+        fl.append(f"[{k}:a]aformat=channel_layouts=mono,afade=t=in:d=0.1,afade=t=out:st={sh['t1']-sh['t0']-0.15:.2f}:d=0.15,volume=0.25,adelay={d}[a{k}]")
+        lab.append(f"[a{k}]")
+    fl.append(f"{''.join(lab)}amix=inputs={len(lab)}:normalize=0,atrim=0:{DUR}[aout]")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *ins, "-filter_complex", ";".join(fl),
+                    "-map", "0:v", "-map", "[aout]", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", OUT], check=True)
+    os.remove(vid); print("wrote", OUT)
 
 if __name__ == "__main__":
     main()
