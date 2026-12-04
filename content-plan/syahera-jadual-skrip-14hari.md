@@ -14,7 +14,7 @@ Tempoh: **Sab 5 Dis – Jum 18 Dis 2026** · 1 video sehari · Bahasa: BM santai
 | Shares 2.9K ≈ Likes 3.8K | | Orang share kedai ni ke kawan, jadi **CTA "tag/share kawan"** |
 | Komen 225 (0.04%) | Sangat rendah | Setiap video tamat dengan **soalan senang** |
 | Jantina 48% L / 51% P | Seimbang | Content untuk dua-dua, angle **hadiah suami/isteri** |
-| Followers paling aktif **12 tengah malam** | 3.6K | **Post 9:30–10:30 malam** supaya video dah "panas" bila trafik puncak |
+| Followers paling aktif **12 tengah malam** | 3.6K | Kekal **8:30 malam** (waktu biasa). Uji 2 video Tempat Best pada 10 malam untuk banding |
 | Following 0.3% | Followers tak nampak video baru | Konsisten setiap hari. Pin 3 video terbaik di profil |
 
 ### Peraturan setiap video
@@ -35,20 +35,22 @@ Tempoh: **Sab 5 Dis – Jum 18 Dis 2026** · 1 video sehari · Bahasa: BM santai
 
 | # | Tarikh | Tiang | Tajuk / Hook | Masa post |
 |---|---|---|---|---|
-| 1 | Sab 5 Dis | Tempat Best | Kedai perfume best dekat **Wangsa Maju** | 10:00 mlm |
-| 2 | Ahd 6 Dis | Reply komen | "Berapa harga sebotol?" | 9:30 mlm |
-| 3 | Isn 7 Dis | Pengalaman | Bawa RM20 masuk kedai perfume ni | 10:00 mlm |
-| 4 | Sel 8 Dis | Tempat Best | Kedai perfume murah dekat **Gombak** | 10:00 mlm |
-| 5 | Rab 9 Dis | Hadiah | Hadiah untuk suami/isteri bawah RM__ | 9:30 mlm |
-| 6 | Kha 10 Dis | Behind the scene | Satisfying: isi 50 botol perfume | 10:30 mlm |
-| 7 | Jum 11 Dis | Tempat Best | Rugi orang **Ampang** tak tahu kedai ni | 10:00 mlm |
-| 8 | Sab 12 Dis | Interaktif | Teka bau: Team manis vs team fresh | 9:30 mlm |
-| 9 | Ahd 13 Dis | Susulan viral | "Ramai datang lepas video viral hari tu" | 10:00 mlm |
-| 10 | Isn 14 Dis | Tempat Best | Kedai perfume dekat **Setapak** | 10:00 mlm |
-| 11 | Sel 15 Dis | Reply komen | "Tahan lama ke perfume murah?" (uji 8 jam) | 9:30 mlm |
-| 12 | Rab 16 Dis | Hadiah | 5 bau paling laris bulan ni | 10:00 mlm |
-| 13 | Kha 17 Dis | Tempat Best | Kedai perfume dekat **Hulu Kelang / Ulu Klang** | 10:00 mlm |
-| 14 | Jum 18 Dis | Pengalaman | Masuk kedai, pilih ikut mood (POV) | 10:00 mlm |
+| 1 | Sab 5 Dis | Tempat Best | Kedai perfume best dekat **Wangsa Maju** | 8:30 mlm |
+| 2 | Ahd 6 Dis | Reply komen | "Berapa harga sebotol?" | 8:30 mlm |
+| 3 | Isn 7 Dis | Pengalaman | Bawa RM20 masuk kedai perfume ni | 8:30 mlm |
+| 4 | Sel 8 Dis | Tempat Best | Kedai perfume murah dekat **Gombak** | **10:00 mlm** (uji) |
+| 5 | Rab 9 Dis | Hadiah | Hadiah untuk suami/isteri bawah RM__ | 8:30 mlm |
+| 6 | Kha 10 Dis | Behind the scene | Satisfying: isi 50 botol perfume | 8:30 mlm |
+| 7 | Jum 11 Dis | Tempat Best | Rugi orang **Ampang** tak tahu kedai ni | 8:30 mlm |
+| 8 | Sab 12 Dis | Interaktif | Teka bau: Team manis vs team fresh | 8:30 mlm |
+| 9 | Ahd 13 Dis | Susulan viral | "Ramai datang lepas video viral hari tu" | 8:30 mlm |
+| 10 | Isn 14 Dis | Tempat Best | Kedai perfume dekat **Setapak** | **10:00 mlm** (uji) |
+| 11 | Sel 15 Dis | Reply komen | "Tahan lama ke perfume murah?" (uji 8 jam) | 8:30 mlm |
+| 12 | Rab 16 Dis | Hadiah | 5 bau paling laris bulan ni | 8:30 mlm |
+| 13 | Kha 17 Dis | Tempat Best | Kedai perfume dekat **Hulu Kelang / Ulu Klang** | 8:30 mlm |
+| 14 | Jum 18 Dis | Pengalaman | Masuk kedai, pilih ikut mood (POV) | 8:30 mlm |
+
+**Uji waktu:** #1, #7, #13 (8:30) lawan #4, #10 (10:00). Format sama, jadi beza views lebih mungkin sebab waktu. Kalau 10 malam jelas menang, tukar.
 
 **Selepas 14 hari:** semak video mana dapat views/shares tertinggi, kemudian buat lagi 3–5 video ikut format tu. Kalau satu kawasan meletup, buat Part 2 kawasan sama.
 
@@ -217,7 +219,7 @@ Format: **[VISUAL]** apa yang dirakam · **TEKS** teks atas skrin · **VO** suar
 
 ## 4. Rutin harian (15 minit)
 
-- **Lepas post (10–11 malam):** reply semua komen dalam jam pertama.
+- **Lepas post (8:30–9:30 malam):** reply semua komen dalam jam pertama.
 - **Esok pagi:** pilih 1 komen terbaik, simpan untuk video "Reply komen" seterusnya.
 - **Setiap Ahad:** semak Analytics (views, shares, traffic Search), catat dalam jadual di bawah.
 
